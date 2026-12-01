@@ -20,5 +20,3 @@ eval/reports/*.json
 .DS_Store
 tests
 docs
-*.md
-!README.md

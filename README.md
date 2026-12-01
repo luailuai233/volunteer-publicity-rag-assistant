@@ -82,6 +82,14 @@ Windows 本地开发也可以在项目根目录用一条命令同时启动前后
 & .\scripts\dev-start.ps1 -ApiPort 8002 -FrontendPort 5173
 ```
 
+## Render 演示部署
+
+仓库根目录的 `render.yaml` 定义一个 Docker Web 服务和一个 Render Postgres 演示数据库。Docker 镜像同时包含 FastAPI、构建后的 Web 界面、`knowledge/` 和 `demo_data/`；Render 分配的端口由 `PORT` 环境变量读取。部署后前后端共用一个网址。
+
+在 Render 控制台选择 **New → Blueprint**，连接本仓库的 `main` 分支并确认资源；首次创建时在 `DEEPSEEK_API_KEY` 提示框中填写自己的密钥（不要提交 `.env`）。`DATABASE_URL` 由 Blueprint 自动引用同区域数据库，应用会把 Render 提供的 PostgreSQL URL 转为 asyncpg 格式。部署完成后访问 `https://<服务名>.onrender.com/api/v1/ready` 查看数据库和模型状态，再打开网站首页。
+
+Blueprint 默认使用免费实例，并关闭本地 embedding 与 Cross-Encoder 以适应其 512 MB 内存；检索会使用 BM25 与哈希向量降级，效果不能直接等同于本地模型评测。免费数据库只适合短期演示，当前 Render 规则为创建后 30 天到期。公开网址会允许访客查询虚构数据并发起受确认保护的演示写操作，不要上传真实个人信息或真实业务数据。正式使用前应补身份认证、权限和持久数据库方案。
+
 API 示例：
 
 ```powershell

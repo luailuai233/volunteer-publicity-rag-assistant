@@ -3,7 +3,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import SecretStr
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -73,6 +73,17 @@ class Settings(BaseSettings):
     knowledge_dir: str = "knowledge"
     promo_demo_data_dir: str = "demo_data"
     promo_demo_state_dir: str = "data/local/promo_demo"
+
+    @field_validator("database_url")
+    @classmethod
+    def use_async_postgres_driver(cls, value: str) -> str:
+        """Render provides a postgres URL; SQLAlchemy async needs asyncpg."""
+        if value.startswith("postgres://"):
+            return "postgresql+asyncpg://" + value[len("postgres://") :]
+        if value.startswith("postgresql://"):
+            return "postgresql+asyncpg://" + value[len("postgresql://") :]
+        return value
+
     unstructured_enabled: bool = True
     unstructured_strategy: str = "auto"
     unstructured_ocr_languages: str = "chi_sim+eng"

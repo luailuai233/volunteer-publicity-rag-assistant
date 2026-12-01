@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: volunteer-publicity-rag-assistant
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeployTrigger: checksPass
+    healthCheckPath: /api/v1/ready
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: volunteer-publicity-demo-db
+          property: connectionString
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: LOCAL_EMBEDDING_ENABLED
+        value: "false"
+      - key: CROSS_ENCODER_ENABLED
+        value: "false"
+      - key: UNSTRUCTURED_ENABLED
+        value: "false"
+
+databases:
+  - name: volunteer-publicity-demo-db
+    plan: free

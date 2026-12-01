@@ -23,6 +23,7 @@ WORKDIR /app
 COPY pyproject.toml README.md /app/
 COPY app /app/app
 COPY knowledge /app/knowledge
+COPY demo_data /app/demo_data
 COPY --from=frontend /web/dist /app/frontend/dist
 RUN pip install --upgrade pip && if [ "$INSTALL_RERANK" = "true" ]; then pip install ".[rerank]"; else pip install "."; fi \
     && mkdir -p /app/data/local \
@@ -30,4 +31,4 @@ RUN pip install --upgrade pip && if [ "$INSTALL_RERANK" = "true" ]; then pip ins
 
 USER appuser
 EXPOSE 8000
-CMD ["uvicorn", "app.asgi:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "exec uvicorn app.asgi:app --host 0.0.0.0 --port ${PORT:-8000}"]
