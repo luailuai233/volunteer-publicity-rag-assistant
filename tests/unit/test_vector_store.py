@@ -56,9 +56,9 @@ def test_cosine_ignores_trailing_length_mismatch() -> None:
 
 
 def test_stable_point_id_is_deterministic_uuid() -> None:
-    first = stable_point_id("return_policy_0")
-    assert first == stable_point_id("return_policy_0")
-    assert first != stable_point_id("return_policy_1")
+    first = stable_point_id("publicity_guidance_0")
+    assert first == stable_point_id("publicity_guidance_0")
+    assert first != stable_point_id("publicity_guidance_1")
     assert len(first) == 36  # canonical UUID string
 
 
@@ -137,7 +137,7 @@ async def test_vector_retriever_searches_with_embedded_query() -> None:
     store.upsert([VectorRecord(chunk=_chunk("c1"), embedding=[1.0, 0.0])])
     retriever = VectorRetriever(store, _FixedEmbedder([1.0, 0.0]))
 
-    hits = await retriever.search("退货", top_k=1)
+    hits = await retriever.search("宣传", top_k=1)
 
     assert len(hits) == 1
     assert hits[0].chunk_id == "c1"
@@ -147,7 +147,7 @@ async def test_vector_retriever_searches_with_embedded_query() -> None:
 @pytest.mark.asyncio
 async def test_vector_retriever_returns_empty_without_embedding() -> None:
     retriever = VectorRetriever(InMemoryVectorStore(), _EmptyEmbedder())
-    assert await retriever.search("退货", top_k=1) == []
+    assert await retriever.search("宣传", top_k=1) == []
 
 
 @pytest.mark.asyncio

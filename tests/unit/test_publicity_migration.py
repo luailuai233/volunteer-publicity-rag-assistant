@@ -143,33 +143,41 @@ async def test_read_confirm_write_and_repeat_is_idempotent(tmp_path: Path) -> No
         assert "REVIEW-DEMO-001" in pending_reviews.answer
         assert "REVIEW-DEMO-002" not in pending_reviews.answer
 
-        bad_search_llm = FakeLLMProvider(canned={
-            "": '{"steps":[{"step_id":1,"goal":"list","tool_name":"search_activities","arguments":{}}],"rationale":"list"}'
-        })
+        bad_search_llm = FakeLLMProvider(
+            canned={
+                "": '{"steps":[{"step_id":1,"goal":"list","tool_name":"search_activities","arguments":{}}],"rationale":"list"}'
+            }
+        )
         model_plan = await Planner(bad_search_llm, container.chat_service.registry).create_plan(
             "目前有哪些活动？", "activity_inquiry", ""
         )
         assert model_plan.steps[0].arguments == {"query": ""}
 
-        bad_review_llm = FakeLLMProvider(canned={
-            "": '{"steps":[{"step_id":1,"goal":"pending","tool_name":"list_review_tasks","arguments":{"status":"待处理"}}],"rationale":"pending"}'
-        })
+        bad_review_llm = FakeLLMProvider(
+            canned={
+                "": '{"steps":[{"step_id":1,"goal":"pending","tool_name":"list_review_tasks","arguments":{"status":"待处理"}}],"rationale":"pending"}'
+            }
+        )
         review_plan = await Planner(bad_review_llm, container.chat_service.registry).create_plan(
             "目前有哪些待处理审核任务？", "review_inquiry", ""
         )
         assert review_plan.steps[0].arguments == {"status": "pending"}
 
-        missing_review_id_llm = FakeLLMProvider(canned={
-            "": '{"steps":[{"step_id":1,"goal":"detail","tool_name":"get_review_task_detail","arguments":{}}],"rationale":"detail"}'
-        })
+        missing_review_id_llm = FakeLLMProvider(
+            canned={
+                "": '{"steps":[{"step_id":1,"goal":"detail","tool_name":"get_review_task_detail","arguments":{}}],"rationale":"detail"}'
+            }
+        )
         detail_plan = await Planner(
             missing_review_id_llm, container.chat_service.registry
         ).create_plan("查看 REVIEW-DEMO-001 的审核详情", "review_inquiry", "")
         assert detail_plan.steps[0].arguments == {"review_id": "REVIEW-DEMO-001"}
 
-        wrong_review_id_llm = FakeLLMProvider(canned={
-            "": '{"steps":[{"step_id":1,"goal":"detail","tool_name":"get_review_task_detail","arguments":{"review_id":"REVIEW-DEMO-999"}}],"rationale":"detail"}'
-        })
+        wrong_review_id_llm = FakeLLMProvider(
+            canned={
+                "": '{"steps":[{"step_id":1,"goal":"detail","tool_name":"get_review_task_detail","arguments":{"review_id":"REVIEW-DEMO-999"}}],"rationale":"detail"}'
+            }
+        )
         corrected_plan = await Planner(
             wrong_review_id_llm, container.chat_service.registry
         ).create_plan("查看 REVIEW-DEMO-001 的审核详情", "review_inquiry", "")
@@ -198,9 +206,9 @@ async def test_read_confirm_write_and_repeat_is_idempotent(tmp_path: Path) -> No
 
         async with request_session(container.session_factory) as db:
             count = await db.scalar(select(func.count()).select_from(PromoReviewTaskRow))
-            state = await PromoDemoRepository("demo_data", tmp_path / "promo_state").list_review_tasks(
-                None, "DRAFT-DEMO-001"
-            )
+            state = await PromoDemoRepository(
+                "demo_data", tmp_path / "promo_state"
+            ).list_review_tasks(None, "DRAFT-DEMO-001")
             assert len(state["review_tasks"]) == 2
             assert count == 1
         assert not (tmp_path / "promo_state" / "review_tasks.json").exists()

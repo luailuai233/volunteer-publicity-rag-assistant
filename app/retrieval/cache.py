@@ -17,12 +17,6 @@ def _looks_like_business_query(query: str) -> bool:
     return any(prefix in compact for prefix in ("ACT-DEMO-", "DRAFT-DEMO-", "REVIEW-DEMO-"))
 
 
-def _looks_like_order_query(query: str) -> bool:
-    """Backward-compatible cache guard retained for downstream imports."""
-    compact = query.upper().replace(" ", "")
-    return "ORD" in compact or "订单" in query
-
-
 def cache_key(query: str, top_k: int) -> str:
     digest = hashlib.sha256(f"{query}|{top_k}".encode()).hexdigest()[:32]
     return f"ret:{digest}"
@@ -42,7 +36,7 @@ class MemoryRetrievalCache(RetrievalCache):
         self._store: dict[str, tuple[float, list[RetrievedChunk]]] = {}
 
     async def get(self, query: str, top_k: int) -> list[RetrievedChunk] | None:
-        if _looks_like_business_query(query) or _looks_like_order_query(query):
+        if _looks_like_business_query(query):
             return None
         item = self._store.get(cache_key(query, top_k))
         if item is None:
@@ -54,7 +48,7 @@ class MemoryRetrievalCache(RetrievalCache):
         return chunks
 
     async def set(self, query: str, top_k: int, chunks: list[RetrievedChunk]) -> None:
-        if _looks_like_business_query(query) or _looks_like_order_query(query):
+        if _looks_like_business_query(query):
             return
         self._store[cache_key(query, top_k)] = (time.monotonic() + self._ttl, chunks)
 
@@ -65,7 +59,7 @@ class RedisRetrievalCache(RetrievalCache):
         self._ttl = ttl_seconds
 
     async def get(self, query: str, top_k: int) -> list[RetrievedChunk] | None:
-        if _looks_like_business_query(query) or _looks_like_order_query(query):
+        if _looks_like_business_query(query):
             return None
         try:
             raw = await self._redis.get(cache_key(query, top_k))
@@ -78,7 +72,7 @@ class RedisRetrievalCache(RetrievalCache):
         return [RetrievedChunk.model_validate(item) for item in payload]
 
     async def set(self, query: str, top_k: int, chunks: list[RetrievedChunk]) -> None:
-        if _looks_like_business_query(query) or _looks_like_order_query(query):
+        if _looks_like_business_query(query):
             return
         try:
             await self._redis.set(

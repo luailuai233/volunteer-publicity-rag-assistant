@@ -132,7 +132,8 @@ async def generate_node(state: AgentState, llm: LLMProvider) -> dict:
 
 async def refuse_node(state: AgentState) -> dict:
     return {
-        "final_answer": state.get("final_answer") or "我不能协助披露敏感个人信息、伪造事实或绕过授权与审核。可以改为提供脱敏方案、核查清单或合规文案框架。",
+        "final_answer": state.get("final_answer")
+        or "我不能协助披露敏感个人信息、伪造事实或绕过授权与审核。可以改为提供脱敏方案、核查清单或合规文案框架。",
         "refused": True,
         "citations": [],
     }
@@ -162,7 +163,11 @@ def _offline_answer(state: AgentState) -> tuple[str, set[str]]:
             tasks = data.get("review_tasks") or []
             latest = tasks[-1] if tasks else {}
             checks = "、".join(draft.get("pending_checks") or []) or "无"
-            review = f"；审核任务 {latest.get('review_id')} 状态 {latest.get('status')}" if latest else "；暂无审核任务"
+            review = (
+                f"；审核任务 {latest.get('review_id')} 状态 {latest.get('status')}"
+                if latest
+                else "；暂无审核任务"
+            )
             return (
                 f"演示数据：稿件 {draft.get('draft_id')} 当前状态为 {draft.get('status')}，版本 {draft.get('version')}；待核验项：{checks}{review}。",
                 set(),
@@ -211,10 +216,7 @@ def _offline_answer(state: AgentState) -> tuple[str, set[str]]:
     chunks = state.get("retrieved_chunks") or []
     if chunks:
         selected = chunks[:5] if strategy == RetrievalStrategy.MULTI else chunks[:1]
-        blocks = [
-            f"### {chunk.title}\n\n> {chunk.content.strip()[:260]}"
-            for chunk in selected
-        ]
+        blocks = [f"### {chunk.title}\n\n> {chunk.content.strip()[:260]}" for chunk in selected]
         return (
             "根据演示知识库检索到以下相关原文要点；未对资料中没有明确说明的事项作推断：\n\n"
             + "\n\n".join(blocks),
@@ -302,8 +304,7 @@ def _format_demo_tool_result(tool_name: str, data: dict) -> str:
             f"- {row.get('asset_id')}｜{row.get('description')}｜授权状态：{row.get('authorization_status')}｜可识别人像：{'是' if row.get('identifiable_people') else '否'}"
             for row in assets[:8]
         ]
-        return (
-            f"{prefix}\n\n找到 {len(assets)} 条素材元数据（不包含实际媒体文件）：\n"
-            + "\n".join(lines)
+        return f"{prefix}\n\n找到 {len(assets)} 条素材元数据（不包含实际媒体文件）：\n" + "\n".join(
+            lines
         )
     return f"{prefix}\n\n已完成查询。"

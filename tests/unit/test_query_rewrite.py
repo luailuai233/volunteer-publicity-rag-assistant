@@ -19,51 +19,51 @@ class _RaisingLLM:
 
 @pytest.mark.asyncio
 async def test_rewrite_returns_llm_queries() -> None:
-    llm = FakeLLMProvider(canned={"退货": '{"queries": ["退货政策", "七天无理由条件"]}'})
-    out = await QueryRewriter(llm).rewrite("退货")
-    assert out == ["退货政策", "七天无理由条件"]
+    llm = FakeLLMProvider(canned={"宣传": '{"queries": ["宣传规范", "发布前核查条件"]}'})
+    out = await QueryRewriter(llm).rewrite("宣传")
+    assert out == ["宣传规范", "发布前核查条件"]
 
 
 @pytest.mark.asyncio
 async def test_rewrite_caps_at_three_queries() -> None:
-    llm = FakeLLMProvider(canned={"退货": '{"queries": ["a", "b", "c", "d", "e"]}'})
-    out = await QueryRewriter(llm).rewrite("退货")
+    llm = FakeLLMProvider(canned={"宣传": '{"queries": ["a", "b", "c", "d", "e"]}'})
+    out = await QueryRewriter(llm).rewrite("宣传")
     assert out == ["a", "b", "c"]
 
 
 @pytest.mark.asyncio
 async def test_rewrite_drops_blank_entries() -> None:
-    llm = FakeLLMProvider(canned={"退货": '{"queries": ["   ", "有效查询"]}'})
-    out = await QueryRewriter(llm).rewrite("退货")
+    llm = FakeLLMProvider(canned={"宣传": '{"queries": ["   ", "有效查询"]}'})
+    out = await QueryRewriter(llm).rewrite("宣传")
     assert out == ["有效查询"]
 
 
 @pytest.mark.asyncio
 async def test_rewrite_falls_back_when_list_is_empty() -> None:
-    llm = FakeLLMProvider(canned={"退货": '{"queries": []}'})
-    assert await QueryRewriter(llm).rewrite("退货") == ["退货"]
+    llm = FakeLLMProvider(canned={"宣传": '{"queries": []}'})
+    assert await QueryRewriter(llm).rewrite("宣传") == ["宣传"]
 
 
 @pytest.mark.asyncio
 async def test_rewrite_falls_back_when_key_missing() -> None:
     # FakeLLMProvider's default reply has no "queries" key at all.
     llm = FakeLLMProvider()
-    assert await QueryRewriter(llm).rewrite("退货") == ["退货"]
+    assert await QueryRewriter(llm).rewrite("宣传") == ["宣传"]
 
 
 @pytest.mark.asyncio
 async def test_rewrite_falls_back_on_malformed_json() -> None:
-    llm = FakeLLMProvider(canned={"退货": "这不是 JSON"})
-    assert await QueryRewriter(llm).rewrite("退货") == ["退货"]
+    llm = FakeLLMProvider(canned={"宣传": "这不是 JSON"})
+    assert await QueryRewriter(llm).rewrite("宣传") == ["宣传"]
 
 
 @pytest.mark.asyncio
 async def test_rewrite_swallows_provider_error() -> None:
     rewriter = QueryRewriter(_RaisingLLM(LLMProviderError("boom")))
-    assert await rewriter.rewrite("退货") == ["退货"]
+    assert await rewriter.rewrite("宣传") == ["宣传"]
 
 
 @pytest.mark.asyncio
 async def test_rewrite_swallows_output_error() -> None:
     rewriter = QueryRewriter(_RaisingLLM(LLMOutputError("bad json")))
-    assert await rewriter.rewrite("退货") == ["退货"]
+    assert await rewriter.rewrite("宣传") == ["宣传"]

@@ -23,7 +23,6 @@ from app.retrieval.ingest import ingest_knowledge
 from app.retrieval.reranker import DocumentReranker
 from app.retrieval.vector import VectorRetriever
 from app.services.chat_service import ChatService
-from app.services.seed import seed_demo_data
 from app.tools.factory import build_tool_registry
 
 logger = logging.getLogger(__name__)
@@ -93,7 +92,7 @@ async def build_retrieval(settings: Settings, redis):
     return retriever, reranker, store
 
 
-async def build_container(settings: Settings, seed: bool = False) -> AppContainer:
+async def build_container(settings: Settings) -> AppContainer:
     """Compose runtime services from independently testable infrastructure builders."""
     llm: LLMProvider = (
         DeepSeekProvider(settings) if settings.llm_configured else OfflineLLMProvider()
@@ -134,10 +133,6 @@ async def build_container(settings: Settings, seed: bool = False) -> AppContaine
         rate_limiter=rate_limiter,
         registry=registry,
     )
-    if seed:
-        async with session_factory() as session:
-            await seed_demo_data(session)
-            await session.commit()
     logger.info(
         "runtime_ready database=%s cache=%s vector_store=%s llm=%s local_embedding=%s cross_encoder=%s",
         "sqlite" if settings.use_sqlite else "postgresql",

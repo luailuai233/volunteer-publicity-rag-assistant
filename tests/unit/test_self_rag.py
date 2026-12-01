@@ -80,10 +80,10 @@ def _loop(*, llm, retriever, hops: int = 3, rerank_top_n: int = 5) -> SelfRAGLoo
 @pytest.mark.asyncio
 async def test_loop_stops_when_first_grade_is_sufficient() -> None:
     llm = FakeLLMProvider(canned={"": _SUFFICIENT})
-    retriever = _StubRetriever({"退货": [_chunk("c1")]})
+    retriever = _StubRetriever({"宣传": [_chunk("c1")]})
     loop = _loop(llm=llm, retriever=retriever)
 
-    chunks = await loop.retrieve("退货", top_k=3)
+    chunks = await loop.retrieve("宣传", top_k=3)
 
     assert [c.chunk_id for c in chunks] == ["c1"]
     assert len(retriever.calls) == 1
@@ -93,10 +93,10 @@ async def test_loop_stops_when_first_grade_is_sufficient() -> None:
 @pytest.mark.asyncio
 async def test_loop_hops_again_and_dedupes_chunks() -> None:
     llm = FakeLLMProvider(canned={"": _NOT_SUFFICIENT})
-    retriever = _StubRetriever({"退货": [_chunk("c1"), _chunk("c2")]})
+    retriever = _StubRetriever({"宣传": [_chunk("c1"), _chunk("c2")]})
     loop = _loop(llm=llm, retriever=retriever, hops=2)
 
-    chunks = await loop.retrieve("退货", top_k=3)
+    chunks = await loop.retrieve("宣传", top_k=3)
 
     # Same chunks come back on both hops, so the accumulator must dedupe.
     assert [c.chunk_id for c in chunks] == ["c1", "c2"]
@@ -107,10 +107,10 @@ async def test_loop_hops_again_and_dedupes_chunks() -> None:
 @pytest.mark.asyncio
 async def test_loop_respects_max_hops() -> None:
     llm = FakeLLMProvider(canned={"": _NOT_SUFFICIENT})
-    retriever = _StubRetriever({"退货": [_chunk("c1")]})
+    retriever = _StubRetriever({"宣传": [_chunk("c1")]})
     loop = _loop(llm=llm, retriever=retriever, hops=1)
 
-    await loop.retrieve("退货", top_k=3)
+    await loop.retrieve("宣传", top_k=3)
 
     assert len(retriever.calls) == 1
 
@@ -119,7 +119,7 @@ async def test_loop_respects_max_hops() -> None:
 async def test_loop_truncates_to_twice_rerank_top_n() -> None:
     llm = FakeLLMProvider(canned={"": _SUFFICIENT})
     chunks = [_chunk(f"c{i}") for i in range(10)]
-    retriever = _StubRetriever({"退货": chunks})
+    retriever = _StubRetriever({"宣传": chunks})
     loop = SelfRAGLoop(
         retriever=retriever,
         reranker=_PassthroughReranker(),
@@ -128,17 +128,17 @@ async def test_loop_truncates_to_twice_rerank_top_n() -> None:
         settings=Settings(max_retrieval_hops=1, rerank_top_n=2),
     )
 
-    got = await loop.retrieve("退货", top_k=10)
+    got = await loop.retrieve("宣传", top_k=10)
 
     assert len(got) == 4  # 10 accumulated, capped at rerank_top_n * 2
 
 
 @pytest.mark.asyncio
 async def test_loop_degrades_when_grading_llm_fails() -> None:
-    retriever = _StubRetriever({"退货": [_chunk("c1")]})
+    retriever = _StubRetriever({"宣传": [_chunk("c1")]})
     loop = _loop(llm=_RaisingLLM(), retriever=retriever, hops=1)
 
-    chunks = await loop.retrieve("退货", top_k=3)
+    chunks = await loop.retrieve("宣传", top_k=3)
 
     # Fallback treats "we have chunks" as sufficient, so the hop stops.
     assert [c.chunk_id for c in chunks] == ["c1"]
@@ -149,4 +149,4 @@ async def test_loop_returns_empty_when_nothing_retrieved_and_grading_fails() -> 
     retriever = _StubRetriever({})  # every query yields nothing
     loop = _loop(llm=_RaisingLLM(), retriever=retriever, hops=1)
 
-    assert await loop.retrieve("退货", top_k=3) == []
+    assert await loop.retrieve("宣传", top_k=3) == []

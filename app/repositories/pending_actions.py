@@ -34,9 +34,7 @@ class PendingActionRepository:
         )
         await self._session.flush()
 
-    async def resolve(
-        self, action_id: str, *, user_id: str, session_id: str
-    ) -> ActionProposal:
+    async def resolve(self, action_id: str, *, user_id: str, session_id: str) -> ActionProposal:
         row = await self._session.get(PendingActionRow, action_id)
         if (
             row is None

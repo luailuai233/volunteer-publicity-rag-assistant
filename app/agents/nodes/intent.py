@@ -19,10 +19,29 @@ _KEYWORD_RULES: list[tuple[tuple[str, ...], IntentLabel]] = [
     (("转人工", "人工客服", "转交组织负责人"), IntentLabel.HUMAN_HANDOFF),
     (("你好", "您好", "hi", "hello"), IntentLabel.GREETING),
     (("提交审核", "发起审核"), IntentLabel.REVIEW_SUBMISSION),
-    (("审核任务", "审核意见", "审核进度", "审核情况", "追加备注", "REVIEW-DEMO-"), IntentLabel.REVIEW_INQUIRY),
+    (
+        ("审核任务", "审核意见", "审核进度", "审核情况", "追加备注", "REVIEW-DEMO-"),
+        IntentLabel.REVIEW_INQUIRY,
+    ),
     (("活动素材", "有哪些素材", "可用配图", "素材授权", "找照片"), IntentLabel.ASSET_INQUIRY),
-    (("DRAFT-DEMO-", "稿件状态", "稿件进度", "有哪些稿件", "稿件列表", "推文进度", "发布了吗", "发布记录", "审核到哪"), IntentLabel.DRAFT_INQUIRY),
-    (("ACT-DEMO-", "查活动", "有哪些活动", "活动列表", "活动详情", "办过什么活动"), IntentLabel.ACTIVITY_INQUIRY),
+    (
+        (
+            "DRAFT-DEMO-",
+            "稿件状态",
+            "稿件进度",
+            "有哪些稿件",
+            "稿件列表",
+            "推文进度",
+            "发布了吗",
+            "发布记录",
+            "审核到哪",
+        ),
+        IntentLabel.DRAFT_INQUIRY,
+    ),
+    (
+        ("ACT-DEMO-", "查活动", "有哪些活动", "活动列表", "活动详情", "办过什么活动"),
+        IntentLabel.ACTIVITY_INQUIRY,
+    ),
     (("写一篇", "写一份", "写推文", "生成文案", "拟一份"), IntentLabel.CONTENT_DRAFTING),
     (("宣传", "活动", "稿件", "采访", "发布前", "未成年人影像"), IntentLabel.PROMOTION_GUIDANCE),
 ]
@@ -108,7 +127,7 @@ def rule_based_intent(query: str) -> IntentResult:
     return IntentResult(
         label=IntentLabel.PROMOTION_GUIDANCE,
         confidence=0.55,
-        rationale="default_faq",
+        rationale="default_publicity_guidance",
         prompt_version="intent_rules_v1",
     )
 

@@ -24,13 +24,13 @@ async def test_offline_answer_quotes_evidence_instead_of_test_json() -> None:
     chunk = RetrievedChunk(
         chunk_id="chunk-1",
         document_id="policy-1",
-        title="退货规则",
-        content="定制商品不适用七天无理由退货；存在质量问题时可申请售后。",
+        title="宣传规则",
+        content="活动报道不适用活动报道发布前核查；存在质量问题时可申请复核。",
         score=1.0,
     )
     result = await generate_node(
         {
-            "user_query": "定制商品有质量问题还能退吗？",
+            "user_query": "活动报道有质量问题还能退吗？",
             "strategy": RetrievalStrategy.MULTI,
             "retrieved_chunks": [chunk],
         },

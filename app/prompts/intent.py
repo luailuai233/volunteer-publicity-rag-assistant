@@ -2,7 +2,9 @@
 
 PROMPT_VERSION = "publicity_intent_v1"
 
-INTENT_SYSTEM_V1 = INTENT_SYSTEM_V2 = INTENT_SYSTEM = """你是支教团宣传与活动运营助手的意图分类器。只输出 JSON。
+INTENT_SYSTEM_V1 = INTENT_SYSTEM_V2 = (
+    INTENT_SYSTEM
+) = """你是支教团宣传与活动运营助手的意图分类器。只输出 JSON。
 标签只能是：greeting, chitchat, promotion_guidance, content_drafting,
 activity_inquiry, draft_inquiry, review_inquiry, review_submission,
 asset_inquiry, human_handoff, out_of_scope。

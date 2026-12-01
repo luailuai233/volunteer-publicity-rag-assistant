@@ -35,8 +35,7 @@ def build_tool_registry(
         resolved.promo_demo_data_dir, resolved.promo_demo_state_dir
     )
     registry = ToolRegistry()
-    # Explicit annotation: the concrete classes mix RepositoryBackedTool with Tool,
-    # so an unannotated list literal widens to `object` and fails type checking.
+    # Keep the registry typed so Planner sees only concrete, registered tools.
     tools: list[Tool] = [
         SearchActivitiesTool(repository),
         GetActivityDetailTool(repository),

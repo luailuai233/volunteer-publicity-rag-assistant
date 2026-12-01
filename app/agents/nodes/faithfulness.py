@@ -77,7 +77,7 @@ async def faithfulness_node(
     if (
         state.get("refused")
         or state.get("pending_action")
-        or (state.get("extra") or {}).get("missing_order_id")
+        or (state.get("extra") or {}).get("missing_business_id")
     ):
         return {}
     chunks = state.get("retrieved_chunks") or []

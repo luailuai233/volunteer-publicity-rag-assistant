@@ -1,5 +1,5 @@
 [project]
-name = "adaptive-rag-cs"
+name = "volunteer-publicity-rag-assistant"
 version = "0.1.0"
 description = "Adaptive-RAG publicity and activity operations demo assistant"
 readme = "README.md"

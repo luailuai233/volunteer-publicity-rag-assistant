@@ -69,7 +69,9 @@ class PromoDemoRepository:
     async def _review_tasks(self) -> list[dict]:
         baseline = self._load("review_tasks.json")["review_tasks"]
         result = await get_db_session().execute(
-            select(PromoReviewTaskRow).order_by(PromoReviewTaskRow.created_at, PromoReviewTaskRow.review_id)
+            select(PromoReviewTaskRow).order_by(
+                PromoReviewTaskRow.created_at, PromoReviewTaskRow.review_id
+            )
         )
         return [*baseline, *(row.payload for row in result.scalars())]
 
@@ -84,7 +86,11 @@ class PromoDemoRepository:
 
     @staticmethod
     def _demo(payload: dict) -> dict:
-        return {"dataset_type": "synthetic_demo_only", "demo_notice": "以下为本地虚构演示数据，不代表真实支教团、学校、审批系统或公众号。", **payload}
+        return {
+            "dataset_type": "synthetic_demo_only",
+            "demo_notice": "以下为本地虚构演示数据，不代表真实支教团、学校、审批系统或公众号。",
+            **payload,
+        }
 
     @staticmethod
     def _one(items: list[dict], key: str, value: str, label: str) -> dict:
@@ -140,9 +146,7 @@ class PromoDemoRepository:
         return self._demo({"review_tasks": matches})
 
     async def get_review_task_detail(self, review_id: str) -> dict:
-        task = self._one(
-            await self._review_tasks(), "review_id", review_id, "审核任务"
-        )
+        task = self._one(await self._review_tasks(), "review_id", review_id, "审核任务")
         comments = [
             deepcopy(item)
             for item in await self._review_comments()
@@ -173,16 +177,16 @@ class PromoDemoRepository:
     ) -> dict:
         await self.get_draft_status(draft_id)
         task = {
-                "review_id": f"REVIEW-DEMO-{uuid4().hex[:12].upper()}",
-                "draft_id": draft_id,
-                "status": "pending",
-                "review_type": review_type,
-                "assigned_role": "宣传负责人（演示角色，真实岗位待组织确认）",
-                "review_notes": [note] if note else [],
-                "decision": None,
-                "decided_at": None,
-                "created_at": utcnow().isoformat(),
-                "trace_id": trace_id,
+            "review_id": f"REVIEW-DEMO-{uuid4().hex[:12].upper()}",
+            "draft_id": draft_id,
+            "status": "pending",
+            "review_type": review_type,
+            "assigned_role": "宣传负责人（演示角色，真实岗位待组织确认）",
+            "review_notes": [note] if note else [],
+            "decision": None,
+            "decided_at": None,
+            "created_at": utcnow().isoformat(),
+            "trace_id": trace_id,
         }
         get_db_session().add(
             PromoReviewTaskRow(
@@ -195,17 +199,15 @@ class PromoDemoRepository:
         await get_db_session().flush()
         return self._demo({"review_task": task, "external_system_called": False})
 
-    async def add_review_comment(
-        self, review_id: str, comment: str, *, trace_id: str
-    ) -> dict:
+    async def add_review_comment(self, review_id: str, comment: str, *, trace_id: str) -> dict:
         await self.get_review_task_detail(review_id)
         row = {
-                "comment_id": f"COMMENT-DEMO-{uuid4().hex[:12].upper()}",
-                "review_id": review_id,
-                "author_role": "当前操作者（演示）",
-                "text": comment,
-                "created_at": utcnow().isoformat(),
-                "trace_id": trace_id,
+            "comment_id": f"COMMENT-DEMO-{uuid4().hex[:12].upper()}",
+            "review_id": review_id,
+            "author_role": "当前操作者（演示）",
+            "text": comment,
+            "created_at": utcnow().isoformat(),
+            "trace_id": trace_id,
         }
         get_db_session().add(
             PromoReviewCommentRow(

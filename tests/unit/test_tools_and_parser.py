@@ -9,7 +9,7 @@ from app.tools.permissions import assert_permitted
 
 
 class _Dummy(Tool):
-    name = "cancel_order"
+    name = "demo_destructive_action"
     description = "x"
     risk = ToolRisk.DESTRUCTIVE
     input_model = IntentResult  # unused
@@ -24,11 +24,11 @@ def test_destructive_requires_confirmation() -> None:
 def test_json_parser_strips_fence() -> None:
     text = """当然可以：
 ```json
-{"label":"refund","confidence":0.9,"rationale":"x","prompt_version":"intent_v2"}
+{"label":"review_inquiry","confidence":0.9,"rationale":"x","prompt_version":"intent_v2"}
 ```
 """
     parsed = parse_model(text, IntentResult)
-    assert parsed.label.value == "refund"
+    assert parsed.label.value == "review_inquiry"
 
 
 def test_json_parser_rejects_garbage() -> None:

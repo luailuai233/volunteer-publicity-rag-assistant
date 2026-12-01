@@ -11,7 +11,7 @@ from app.schemas.retrieval import RetrievedChunk
 
 
 class BM25Retriever:
-    """Lexical retriever. Complements dense search on exact policy numbers / SKUs."""
+    """Lexical retriever for exact publicity terms and document headings."""
 
     def __init__(self, corpus: list[RetrievedChunk] | None = None) -> None:
         self._chunks: list[RetrievedChunk] = []

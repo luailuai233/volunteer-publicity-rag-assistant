@@ -19,9 +19,7 @@ class DocumentReranker:
     ) -> list[RetrievedChunk]:
         if not chunks:
             return []
-        documents = [
-            f"{chunk.title} / {chunk.section or ''}\n{chunk.content}" for chunk in chunks
-        ]
+        documents = [f"{chunk.title} / {chunk.section or ''}\n{chunk.content}" for chunk in chunks]
         ranked = await self._provider.rerank(query, documents, top_n=min(top_n, len(chunks)))
         results: list[RetrievedChunk] = []
         for new_rank, (original_index, score) in enumerate(ranked, start=1):

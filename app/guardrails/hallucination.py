@@ -40,7 +40,8 @@ class FaithfulnessChecker:
             retry = attempt == 1
             retry_evidence = (
                 "\n".join(f"[{c.chunk_id}] {c.content[:450]}" for c in chunks[:4])
-                if retry else evidence
+                if retry
+                else evidence
             )
             user_prompt = FAITHFULNESS_USER.format(
                 query=query,

@@ -23,9 +23,7 @@ class SequenceJudge:
 
 @pytest.mark.asyncio
 async def test_invalid_judge_output_retries_once() -> None:
-    llm = SequenceJudge(
-        ["", '{"supported":true,"hallucinated_spans":[],"rationale":"ok"}']
-    )
+    llm = SequenceJudge(["", '{"supported":true,"hallucinated_spans":[],"rationale":"ok"}'])
     result = await FaithfulnessChecker(llm).check(
         query="问题", answer="回答", chunks=[], tool_results_text=""
     )

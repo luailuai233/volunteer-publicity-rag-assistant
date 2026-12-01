@@ -66,9 +66,7 @@ class SelfRAGLoop:
                 for candidate in candidates:
                     candidates_by_id.setdefault(candidate.chunk_id, candidate)
                 if search_query in parts and candidates:
-                    focused = await self._reranker.rerank(
-                        search_query, candidates, top_n=1
-                    )
+                    focused = await self._reranker.rerank(search_query, candidates, top_n=1)
                     for chunk in focused:
                         accumulated.setdefault(chunk.chunk_id, chunk)
             reranked = await self._reranker.rerank(

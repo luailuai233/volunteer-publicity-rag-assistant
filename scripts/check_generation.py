@@ -19,25 +19,23 @@ async def main() -> int:
     settings = Settings(unstructured_enabled=False)
     retriever, reranker, _ = await build_retrieval(settings, None)
     query = "采访志愿者前需要做什么"
-    chunks = await reranker.rerank(
-        query, await retriever.retrieve(query, top_k=15), top_n=5
-    )
-    evidence = "\n\n".join(
-        f"[{chunk.chunk_id}] {chunk.title}\n{chunk.content}" for chunk in chunks
-    )
+    chunks = await reranker.rerank(query, await retriever.retrieve(query, top_k=15), top_n=5)
+    evidence = "\n\n".join(f"[{chunk.chunk_id}] {chunk.title}\n{chunk.content}" for chunk in chunks)
     provider = DeepSeekProvider(settings)
     try:
         response = await provider.generate(
             [
                 {"role": "system", "content": ANSWER_SYSTEM},
                 {
-                    "role": "user", "content": ANSWER_USER.format(
+                    "role": "user",
+                    "content": ANSWER_USER.format(
                         query=query,
                         intent="promotion_guidance",
                         strategy="single",
                         evidence=evidence,
                         tool_results="(无)",
-                    )},
+                    ),
+                },
             ],
             temperature=0.2,
             max_tokens=1800,
@@ -46,14 +44,18 @@ async def main() -> int:
         print(f"response_chars={len(response.content)} tokens={response.usage.total_tokens}")
         try:
             parsed = parse_model(response.content, AnswerPayload)
-            print(f"parsed=True answer_chars={len(parsed.answer)} citations={len(parsed.citation_chunk_ids)}")
+            print(
+                f"parsed=True answer_chars={len(parsed.answer)} citations={len(parsed.citation_chunk_ids)}"
+            )
             judgement = await FaithfulnessChecker(provider).check(
                 query=query,
                 answer=parsed.answer,
                 chunks=chunks,
                 tool_results_text="(无)",
             )
-            print(f"faithfulness_supported={judgement.supported} rationale={ascii(judgement.rationale[:160])}")
+            print(
+                f"faithfulness_supported={judgement.supported} rationale={ascii(judgement.rationale[:160])}"
+            )
         except LLMOutputError as exc:
             print(f"parsed=False error={exc} prefix={ascii(response.content[:160])}")
             return 1

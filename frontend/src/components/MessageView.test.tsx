@@ -22,7 +22,7 @@ describe("answer presentation", () => {
     const html = renderToStaticMarkup(
       <MessageView conversation={conversation} busy={false} onConfirm={() => {}} onCancel={() => {}} />,
     );
-    expect(html).toContain("质量问题可以申请售后");
+    expect(html).toContain("发布前需要核查事实和素材授权");
     expect(html).toContain("新闻稿与新媒体文案写作");
     expect(html).not.toContain("多跳检索");
     expect(html).not.toContain("4.2 秒");

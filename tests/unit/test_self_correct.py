@@ -17,7 +17,7 @@ class _SequenceLLM:
     async def generate(self, messages, **kwargs) -> LLMResponse:
         self.calls += 1
         if self.calls == 1:
-            content = '{"answer":"七天无理由不含定制","citation_chunk_ids":[]}'
+            content = '{"answer":"发布前核查不含定制","citation_chunk_ids":[]}'
         else:
             content = '{"supported":true,"hallucinated_spans":[],"rationale":"ok"}'
         return LLMResponse(content=content, usage=TokenUsage(total_tokens=4), model="fake")
@@ -29,9 +29,9 @@ async def test_self_correct_rewrites_unsupported_answer() -> None:
     checker = FaithfulnessChecker(llm)
     chunk = RetrievedChunk(
         chunk_id="c1",
-        document_id="return_policy_0",
-        title="退货",
-        content="定制商品不适用七天无理由。",
+        document_id="publicity_guidance_0",
+        title="宣传",
+        content="活动报道不适用发布前核查。",
         score=1.0,
         rank=1,
         source="bm25",
@@ -44,7 +44,7 @@ async def test_self_correct_rewrites_unsupported_answer() -> None:
     answer, judged, corrected = await self_correct_answer(
         llm=llm,
         checker=checker,
-        query="定制杯能七天无理由吗",
+        query="定制杯能发布前核查吗",
         answer="都可以随时退",
         chunks=[chunk],
         tool_results_text="",

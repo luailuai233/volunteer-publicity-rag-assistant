@@ -11,7 +11,7 @@ def _chunk(chunk_id: str, rank: int) -> RetrievedChunk:
         content="c",
         score=1.0,
         rank=rank,
-        category=DocumentCategory.FAQ,
+        category=DocumentCategory.GENERAL,
     )
 
 

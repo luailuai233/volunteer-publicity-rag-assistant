@@ -30,7 +30,7 @@ class FakeLLMProvider:
                 return LLMResponse(content=answer, usage=TokenUsage(total_tokens=8), model="fake")
         # Default structured-ish reply used by tests that only care about plumbing.
         return LLMResponse(
-            content='{"label":"faq_policy","confidence":0.9,"rationale":"fake"}',
+            content='{"label":"promotion_guidance","confidence":0.9,"rationale":"fake"}',
             usage=TokenUsage(total_tokens=8),
             model="fake",
         )

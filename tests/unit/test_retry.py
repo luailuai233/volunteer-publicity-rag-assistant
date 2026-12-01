@@ -3,7 +3,6 @@ import pytest
 from app.core.exceptions import LLMProviderError
 from app.core.retry import with_exponential_backoff
 from app.infra.rate_limit import InMemoryRateLimiter
-from app.repositories.order_repository import escape_like
 
 
 @pytest.mark.asyncio
@@ -43,7 +42,3 @@ async def test_memory_rate_limiter_blocks() -> None:
     assert await limiter.allow("u1")
     assert not await limiter.allow("u1")
     assert await limiter.allow("u2")
-
-
-def test_like_escape_does_not_treat_percent_as_wildcard() -> None:
-    assert escape_like("100%_off") == "100\\%\\_off"

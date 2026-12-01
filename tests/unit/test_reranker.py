@@ -35,7 +35,7 @@ def _chunk(chunk_id: str, content: str) -> RetrievedChunk:
         content=content,
         score=0.0,
         rank=0,
-        category=DocumentCategory.FAQ,
+        category=DocumentCategory.GENERAL,
     )
 
 
@@ -43,8 +43,8 @@ def _chunk(chunk_id: str, content: str) -> RetrievedChunk:
 async def test_lexical_ranks_overlap() -> None:
     provider = LexicalRerankProvider()
     ranked = await provider.rerank(
-        "退货",
-        ["物流时效三日达", "七天无理由退货", "发票说明"],
+        "核查",
+        ["素材采集要求", "活动报道发布前核查", "采访说明"],
         top_n=2,
     )
     assert ranked[0][0] == 1
@@ -57,8 +57,8 @@ async def test_cross_encoder_uses_injected_model() -> None:
     assert provider.available
     assert provider.backend == "cross-encoder"
     ranked = await provider.rerank(
-        "定制退货",
-        ["无关物流", "政策：定制退货需质检", "发票"],
+        "定制宣传",
+        ["无关素材", "政策：定制宣传需质检", "采访"],
         top_n=2,
     )
     assert ranked[0][0] == 1
@@ -70,7 +70,7 @@ async def test_testing_env_skips_download() -> None:
     provider = CrossEncoderRerankProvider(_settings(app_env="testing"))
     assert provider.available is False
     assert provider.backend == "lexical"
-    ranked = await provider.rerank("退货", ["七天退货", "物流"], top_n=1)
+    ranked = await provider.rerank("宣传", ["七天宣传", "素材"], top_n=1)
     assert ranked[0][0] == 0
 
 
@@ -80,9 +80,9 @@ async def test_document_reranker_rewrites_rank_and_source() -> None:
     reranker = DocumentReranker(provider)
     chunks = [
         _chunk("a", "无关"),
-        _chunk("b", "问：七天无理由"),
+        _chunk("b", "问：发布前核查"),
     ]
-    ranked = await reranker.rerank("七天无理由", chunks, top_n=1)
+    ranked = await reranker.rerank("发布前核查", chunks, top_n=1)
     assert len(ranked) == 1
     assert ranked[0].chunk_id == "b"
     assert ranked[0].source == "rerank"

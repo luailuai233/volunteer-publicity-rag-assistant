@@ -236,12 +236,14 @@ class ChatService:
         cited_ids = {citation.chunk_id for citation in citations}
         for chunk in result.get("retrieved_chunks") or []:
             if f"[{chunk.chunk_id}]" in raw_answer and chunk.chunk_id not in cited_ids:
-                citations.append(Citation(
-                    document_id=chunk.document_id,
-                    title=chunk.title,
-                    chunk_id=chunk.chunk_id,
-                    section=chunk.section,
-                ))
+                citations.append(
+                    Citation(
+                        document_id=chunk.document_id,
+                        title=chunk.title,
+                        chunk_id=chunk.chunk_id,
+                        section=chunk.section,
+                    )
+                )
                 cited_ids.add(chunk.chunk_id)
         answer = strip_inline_chunk_citations(raw_answer)
         strategy = result.get("strategy")

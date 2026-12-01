@@ -37,6 +37,6 @@ def test_document_id_is_independent_of_checkout_location(tmp_path: Path) -> None
     second = tmp_path / "checkout-b" / "knowledge"
     first.mkdir(parents=True)
     second.mkdir(parents=True)
-    assert document_id_from_path(first / "return_policy.md", root=first) == document_id_from_path(
-        second / "return_policy.md", root=second
-    )
+    assert document_id_from_path(
+        first / "publicity_guidance.md", root=first
+    ) == document_id_from_path(second / "publicity_guidance.md", root=second)

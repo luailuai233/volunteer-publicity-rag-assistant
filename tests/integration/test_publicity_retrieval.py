@@ -41,9 +41,7 @@ async def test_multi_question_keeps_evidence_for_both_parts() -> None:
     retriever, reranker, _ = await build_retrieval(settings, None)
     llm = OfflineLLMProvider()
     loop = SelfRAGLoop(retriever, reranker, QueryRewriter(llm), llm, settings)
-    chunks = await loop.retrieve(
-        "宣传稿提前准备哪些内容？活动当天要采集什么素材？", top_k=8
-    )
+    chunks = await loop.retrieve("宣传稿提前准备哪些内容？活动当天要采集什么素材？", top_k=8)
 
     assert any(chunk.title.startswith("02_") for chunk in chunks[:5]), [
         (chunk.title, chunk.section) for chunk in chunks

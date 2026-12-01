@@ -4,6 +4,8 @@
 
 > 这是本地演示原型。知识库是通用模板，业务 JSON、学校、活动、稿件、审核角色和平台指标全部为虚构数据。项目没有接入真实支教团审批系统、学校系统、公众号、学生数据或授权凭证，也不宣称真实部署或业务效果。
 
+代码基于 [JEen-wang/Adaptive-rag](https://github.com/JEen-wang/Adaptive-rag) 改造；当前仓库只保留宣传助手的实现与演示资料。
+
 ## 五条路径
 
 | 策略 | 用途 | 示例 |
@@ -121,4 +123,4 @@ python -m eval.runner --task retrieval
 - 模拟工具的 `demo_verified` 只描述虚构 fixture，不能推断真实授权。
 - 真实接入前需要补服务端身份认证、组织权限模型、受控数据存储、真实审批/发布 API、正式制度版本和事件响应联系人。
 
-更多 Agent、Skill、工具与确认链路见 [docs/05-agents-and-tools.md](docs/05-agents-and-tools.md)。
+更多 Agent、Skill、工具与确认链路见 [架构图](docs/17-architecture-flow.md)。

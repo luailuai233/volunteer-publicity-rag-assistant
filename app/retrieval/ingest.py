@@ -36,12 +36,6 @@ _CATEGORY_PREFIXES: tuple[tuple[str, DocumentCategory], ...] = (
     ("11_", DocumentCategory.GENERAL),
     ("00_", DocumentCategory.GENERAL),
     ("readme", DocumentCategory.GENERAL),
-    # Historical IDs stay classifiable when old records are inspected.
-    ("installment", DocumentCategory.PAYMENT),
-    ("install", DocumentCategory.PRODUCT),
-    ("return_", DocumentCategory.RETURN_POLICY),
-    ("coupon", DocumentCategory.COUPON),
-    ("privacy", DocumentCategory.ACCOUNT),
 )
 
 
@@ -81,9 +75,7 @@ class KnowledgeIngestor:
                 category=category,
                 settings=self._settings,
             )
-            chunks.extend(
-                chunk for chunk in file_chunks if chunk.section != "内容目录"
-            )
+            chunks.extend(chunk for chunk in file_chunks if chunk.section != "内容目录")
         chunks = dedupe_chunks(chunks)
         if not chunks:
             return [], []

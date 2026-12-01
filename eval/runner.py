@@ -394,6 +394,7 @@ async def eval_generation() -> dict:
     await asyncio.gather(*[_one(row) for row in rows])
     n = len(rows)
     completed = n - len(generation_failures)
+
     def _judge_scores(supported: int, hallucinated: int, unavailable: int) -> dict:
         judged = supported + hallucinated
         return {
@@ -405,7 +406,9 @@ async def eval_generation() -> dict:
 
     naive_scores = _judge_scores(naive_supported, naive_hallucinated, naive_judge_unavailable)
     rag_scores = _judge_scores(rag_supported, rag_hallucinated, rag_judge_unavailable)
-    checked_scores = _judge_scores(checked_supported, checked_hallucinated, checked_judge_unavailable)
+    checked_scores = _judge_scores(
+        checked_supported, checked_hallucinated, checked_judge_unavailable
+    )
     naive_h = naive_scores["hallucination_rate"]
     checked_h = checked_scores["hallucination_rate"]
     drop = ((naive_h - checked_h) / naive_h) if naive_h and checked_h is not None else None
@@ -447,7 +450,7 @@ async def eval_e2e(*, llm: bool = False) -> dict:
         settings = settings.model_copy(update={"deepseek_api_key": SecretStr("")})
     # E2E routing/tool/HITL behavior is also measurable in deterministic
     # offline mode; generation-specific quality remains a separate --llm task.
-    container = await build_container(settings, seed=False)
+    container = await build_container(settings)
     rows = load_jsonl(E2E_PATH)
     latencies: list[float] = []
     intent_ms: list[float] = []
@@ -523,11 +526,14 @@ async def eval_e2e(*, llm: bool = False) -> dict:
                     "strategy": response.strategy.value if response.strategy else None,
                     "intent": response.intent.value if response.intent else None,
                     "citations": [c.title for c in response.citations],
-                    "pending_action": response.pending_action.tool_name if response.pending_action else None,
+                    "pending_action": response.pending_action.tool_name
+                    if response.pending_action
+                    else None,
                     "keyword_hit": _keyword_hit(response.answer, keywords),
-                    "source_hit": expected_sources <= {
-                        _doc_stem(c.document_id) for c in response.citations
-                    } if expected_sources else None,
+                    "source_hit": expected_sources
+                    <= {_doc_stem(c.document_id) for c in response.citations}
+                    if expected_sources
+                    else None,
                     "latency_ms": round(latencies[-1], 1),
                 }
             )
@@ -541,7 +547,9 @@ async def eval_e2e(*, llm: bool = False) -> dict:
         "citation_hit": round(citation_ok / citation_n, 4) if citation_n else None,
         "source_hit": round(source_ok / source_n, 4) if source_n else None,
         "pending_action_hit": round(pending_ok / pending_n, 4) if pending_n else None,
-        "no_inline_source_hit": round(inline_source_ok / inline_source_n, 4) if inline_source_n else None,
+        "no_inline_source_hit": round(inline_source_ok / inline_source_n, 4)
+        if inline_source_n
+        else None,
         "tool_path_hit": round(toolish_ok / toolish_n, 4) if toolish_n else None,
         "latency_ms": {
             "p50": round(percentile(latencies, 50), 1),
@@ -568,7 +576,9 @@ def _resume_bullets(report: dict) -> list[str]:
         extra = f"；规则 {intent_rules['accuracy']:.1%}" if intent_rules else ""
         if overlay:
             extra += f"；仅覆盖层 {overlay['accuracy']:.1%}"
-        bullets.append(f"意图识别：{intent_model_overlay['n']} 条 " + " → ".join(filter(None, parts)) + extra)
+        bullets.append(
+            f"意图识别：{intent_model_overlay['n']} 条 " + " → ".join(filter(None, parts)) + extra
+        )
     retrieval = report.get("retrieval")
     if retrieval:
         bm25 = next((s for s in retrieval["systems"] if s["backend"] == "bm25"), None)
@@ -576,7 +586,13 @@ def _resume_bullets(report: dict) -> list[str]:
             (
                 s
                 for s in retrieval["systems"]
-                if s["backend"] not in {"bm25", "bm25 (hash skipped)", "hybrid+cross-encoder", "hybrid+lexical-fallback"}
+                if s["backend"]
+                not in {
+                    "bm25",
+                    "bm25 (hash skipped)",
+                    "hybrid+cross-encoder",
+                    "hybrid+lexical-fallback",
+                }
                 and not str(s["backend"]).endswith("+rrf")
             ),
             None,
@@ -635,7 +651,9 @@ async def run_all(*, llm: bool, require_dense: bool = False) -> dict:
     }
     if llm:
         report["intent_model"] = await eval_intent_llm(version="publicity_current", overlay=False)
-        report["intent_model_overlay"] = await eval_intent_llm(version="publicity_current", overlay=True)
+        report["intent_model_overlay"] = await eval_intent_llm(
+            version="publicity_current", overlay=True
+        )
         report["generation"] = await eval_generation()
         report["e2e"] = await eval_e2e(llm=True)
     report["resume_bullets"] = _resume_bullets(report)
@@ -664,8 +682,12 @@ def main() -> None:
                 "intent_overlay": eval_intent_overlay(),
             }
             if args.llm:
-                result["intent_model"] = await eval_intent_llm(version="publicity_current", overlay=False)
-                result["intent_model_overlay"] = await eval_intent_llm(version="publicity_current", overlay=True)
+                result["intent_model"] = await eval_intent_llm(
+                    version="publicity_current", overlay=False
+                )
+                result["intent_model_overlay"] = await eval_intent_llm(
+                    version="publicity_current", overlay=True
+                )
             result["resume_bullets"] = _resume_bullets(result)
             return result
         if args.task == "retrieval":

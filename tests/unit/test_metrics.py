@@ -63,11 +63,21 @@ def test_accuracy_empty_pairs_is_zero() -> None:
 
 
 def test_accuracy_all_correct() -> None:
-    assert accuracy([("faq", "faq"), ("refund", "refund")]) == 1.0
+    assert (
+        accuracy(
+            [("promotion_guidance", "promotion_guidance"), ("review_inquiry", "review_inquiry")]
+        )
+        == 1.0
+    )
 
 
 def test_accuracy_partial() -> None:
-    assert accuracy([("faq", "faq"), ("refund", "logistics")]) == 0.5
+    assert (
+        accuracy(
+            [("promotion_guidance", "promotion_guidance"), ("review_inquiry", "draft_inquiry")]
+        )
+        == 0.5
+    )
 
 
 # --- precision@k ------------------------------------------------------------
@@ -152,8 +162,14 @@ def test_percentile_picks_nearest_index() -> None:
 
 
 def test_classification_report_groups_by_gold_label() -> None:
-    report = classification_report([("faq", "faq"), ("faq", "x"), ("refund", "refund")])
-    assert report == {"faq": 0.5, "refund": 1.0}
+    report = classification_report(
+        [
+            ("promotion_guidance", "promotion_guidance"),
+            ("promotion_guidance", "x"),
+            ("review_inquiry", "review_inquiry"),
+        ]
+    )
+    assert report == {"promotion_guidance": 0.5, "review_inquiry": 1.0}
 
 
 def test_classification_report_empty() -> None:
@@ -179,11 +195,11 @@ def test_load_jsonl_on_empty_file(tmp_path: Path) -> None:
 
 
 def test_doc_stem_strips_last_underscore_suffix() -> None:
-    assert _doc_stem("return_policy_12") == "return_policy"
+    assert _doc_stem("publicity_guidance_12") == "publicity_guidance"
 
 
 def test_doc_stem_without_suffix_is_unchanged() -> None:
-    assert _doc_stem("returnpolicy") == "returnpolicy"
+    assert _doc_stem("publicityguide") == "publicityguide"
 
 
 def test_unique_stems_preserves_first_seen_order() -> None:
@@ -210,8 +226,8 @@ def test_keyword_hit_without_keywords_is_true() -> None:
 
 
 def test_keyword_hit_requires_every_keyword() -> None:
-    assert _keyword_hit("七天无理由退货", ["七天", "退货"]) is True
-    assert _keyword_hit("七天无理由退货", ["七天", "发票"]) is False
+    assert _keyword_hit("活动报道发布前核查", ["活动", "核查"]) is True
+    assert _keyword_hit("活动报道发布前核查", ["活动", "采访"]) is False
 
 
 # --- runner: _resume_bullets ------------------------------------------------

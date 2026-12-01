@@ -31,11 +31,14 @@ class Planner:
         self._registry = registry
 
     def _tool_catalog(self, allowed: set[str] | None = None) -> str:
-        return "\n".join(
-            f"- {tool.name}: {tool.description} [{tool.risk.value}]"
-            for tool in self._registry.all()
-            if allowed is None or tool.name in allowed
-        ) or "- (no tools)"
+        return (
+            "\n".join(
+                f"- {tool.name}: {tool.description} [{tool.risk.value}]"
+                for tool in self._registry.all()
+                if allowed is None or tool.name in allowed
+            )
+            or "- (no tools)"
+        )
 
     async def create_plan(self, query: str, intent_label: str, summary: str) -> AgentPlan:
         skill = match_skill(query, intent_label)
@@ -65,7 +68,9 @@ class Planner:
                 max_tokens=512,
                 response_format={"type": "json_object"},
             )
-            plan = _sanitize_plan(parse_model(response.content, AgentPlan), self._registry, allowed, query)
+            plan = _sanitize_plan(
+                parse_model(response.content, AgentPlan), self._registry, allowed, query
+            )
             plan = _remove_unrequested_writes(plan, query, self._registry)
             if plan.steps:
                 if skill:
@@ -73,7 +78,11 @@ class Planner:
                 return plan
         except (LLMOutputError, LLMProviderError):
             pass
-        return skill_to_plan(skill, query, self._registry) if skill else _knowledge_fallback(query, self._registry)
+        return (
+            skill_to_plan(skill, query, self._registry)
+            if skill
+            else _knowledge_fallback(query, self._registry)
+        )
 
 
 def _allowed_tools(skill: dict | None, registry: ToolRegistry) -> set[str] | None:
@@ -138,9 +147,13 @@ def _sanitize_plan(
             status = arguments.get("status")
             if isinstance(status, str):
                 arguments["status"] = {
-                    "待处理": "pending", "待审核": "pending", "审核中": "pending",
-                    "已通过": "approved", "通过": "approved",
-                    "已驳回": "rejected", "驳回": "rejected",
+                    "待处理": "pending",
+                    "待审核": "pending",
+                    "审核中": "pending",
+                    "已通过": "approved",
+                    "通过": "approved",
+                    "已驳回": "rejected",
+                    "驳回": "rejected",
                 }.get(status, status)
             if "待处理" in query or "待审核" in query:
                 arguments["status"] = "pending"
@@ -149,12 +162,13 @@ def _sanitize_plan(
 
 
 def _is_activity_list_query(query: str) -> bool:
-    return any(cue in query for cue in ("有哪些活动", "有什么活动", "活动列表", "所有活动", "全部活动", "办过什么活动"))
+    return any(
+        cue in query
+        for cue in ("有哪些活动", "有什么活动", "活动列表", "所有活动", "全部活动", "办过什么活动")
+    )
 
 
-def _remove_unrequested_writes(
-    plan: AgentPlan, query: str, registry: ToolRegistry
-) -> AgentPlan:
+def _remove_unrequested_writes(plan: AgentPlan, query: str, registry: ToolRegistry) -> AgentPlan:
     steps = [
         step
         for step in plan.steps
@@ -170,8 +184,10 @@ def skill_to_plan(skill: dict, query: str, registry: ToolRegistry) -> AgentPlan:
     name = str(skill.get("name") or "")
     tool_name: str | None = None
     if name == "draft_tracking":
-        tool_name = "get_publication_record" if "发布" in query else (
-            "get_draft_status" if _DRAFT_RE.search(query) else "list_drafts"
+        tool_name = (
+            "get_publication_record"
+            if "发布" in query
+            else ("get_draft_status" if _DRAFT_RE.search(query) else "list_drafts")
         )
     elif name == "review_handling":
         if _explicit_write_request(query, "create_review_request"):
@@ -237,11 +253,15 @@ def _tool_arguments(tool_name: str, query: str) -> dict:
         return {"review_id": review_id} if review_id else {}
     if tool_name == "create_review_request":
         draft_id = _match(_DRAFT_RE, query)
-        return {
-            "draft_id": draft_id,
-            "review_type": "pre_publish_review",
-            "note": "",
-        } if draft_id else {}
+        return (
+            {
+                "draft_id": draft_id,
+                "review_type": "pre_publish_review",
+                "note": "",
+            }
+            if draft_id
+            else {}
+        )
     if tool_name == "add_review_comment":
         review_id = _match(_REVIEW_RE, query)
         comment_match = _COMMENT_RE.search(query)
@@ -292,12 +312,14 @@ async def planner_node(state: AgentState, planner: Planner) -> dict:
     )
     plan = _remove_unrequested_writes(plan, state["user_query"], planner._registry)
     missing_required = any(
-        step.tool_name in {"create_review_request", "add_review_comment"}
-        and not step.arguments
+        step.tool_name in {"create_review_request", "add_review_comment"} and not step.arguments
         for step in plan.steps
     )
     if missing_required:
-        return {"plan": plan.model_copy(update={"steps": []}), "extra": {"missing_business_id": True}}
+        return {
+            "plan": plan.model_copy(update={"steps": []}),
+            "extra": {"missing_business_id": True},
+        }
 
     pending = None
     for step in plan.steps:

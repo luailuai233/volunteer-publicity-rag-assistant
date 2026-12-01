@@ -68,7 +68,7 @@ def test_chat_stream_emits_token_and_node_events() -> None:
     final = next(item["data"] for item in parsed if item.get("event") == "answer")
     tokens = "".join(item["text"] for item in parsed if item.get("event") == "token")
     assert tokens == final["answer"]
-    assert '"label":"faq_policy"' not in joined
+    assert '"label":"promotion_guidance"' not in joined
 
 
 def test_admin_tools_open_in_testing() -> None:
@@ -78,5 +78,5 @@ def test_admin_tools_open_in_testing() -> None:
         body = response.json()
         assert body["count"] == 12
         assert "get_draft_status" in body["tools"]
-        assert "mcp_store_hours" not in body["tools"]
-        assert "mcp_warehouse_cutoff" not in body["tools"]
+        assert "get_review_task_detail" in body["tools"]
+        assert "create_review_request" in body["tools"]

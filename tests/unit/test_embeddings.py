@@ -16,7 +16,7 @@ class _FakeSentenceTransformer:
     def encode(self, texts, normalize_embeddings=True, show_progress_bar=False):
         vectors = []
         for text in texts:
-            hit = 1.0 if "退货" in text else 0.0
+            hit = 1.0 if "宣传" in text else 0.0
             vectors.append([hit, 0.0, 0.0, 0.0])
         return vectors
 
@@ -38,7 +38,7 @@ async def test_injected_bge_m3_encodes() -> None:
     assert provider.available
     assert provider.backend == "bge-small-zh-v1.5"
     assert provider.dim == 4
-    vectors = await provider.embed(["七天退货", "物流"])
+    vectors = await provider.embed(["七天宣传", "素材"])
     assert vectors[0][0] == 1.0
     assert vectors[1][0] == 0.0
 
@@ -62,7 +62,7 @@ async def test_factory_falls_back_to_hash_in_testing() -> None:
     provider = build_embedding_provider(_settings(app_env="testing"))
     assert isinstance(provider, HashEmbeddingProvider)
     assert provider.backend == "hash"
-    vectors = await provider.embed(["定制退货"])
+    vectors = await provider.embed(["定制宣传"])
     assert len(vectors[0]) == 512
 
 

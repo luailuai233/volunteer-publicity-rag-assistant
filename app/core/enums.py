@@ -1,4 +1,4 @@
-"""Domain enums for intent, complexity, strategy, order status and risk."""
+"""Domain enums for publicity intent, retrieval strategy and tool risk."""
 
 from enum import Enum
 
@@ -21,18 +21,6 @@ class IntentLabel(str, Enum):
     ASSET_INQUIRY = "asset_inquiry"
     HUMAN_HANDOFF = "human_handoff"
     OUT_OF_SCOPE = "out_of_scope"
-    # Legacy values remain parseable for persisted traces and downstream clients.
-    # They are absent from publicity prompts, Skills and the runtime tool catalog.
-    FAQ_POLICY = "faq_policy"
-    ORDER_INQUIRY = "order_inquiry"
-    LOGISTICS = "logistics"
-    REFUND = "refund"
-    RETURN_EXCHANGE = "return_exchange"
-    CANCEL_ORDER = "cancel_order"
-    PRODUCT_CONSULT = "product_consult"
-    RECOMMENDATION = "recommendation"
-    COUPON = "coupon"
-    COMPLAINT = "complaint"
 
 
 class RetrievalStrategy(str, Enum):
@@ -60,16 +48,6 @@ class QueryComplexity(str, Enum):
     OUT_OF_SCOPE = "out_of_scope"
 
 
-class OrderStatus(str, Enum):
-    CREATED = "created"
-    PAID = "paid"
-    SHIPPED = "shipped"
-    DELIVERED = "delivered"
-    CANCELLED = "cancelled"
-    REFUNDING = "refunding"
-    REFUNDED = "refunded"
-
-
 class ToolRisk(str, Enum):
     READ = "read"
     WRITE = "write"
@@ -94,13 +72,3 @@ class DocumentCategory(str, Enum):
     PRIVACY = "privacy"
     OPERATIONS = "operations"
     ARCHIVE = "archive"
-    # Kept for compatibility with historical indexed records and parser users.
-    FAQ = "faq"
-    RETURN_POLICY = "return_policy"
-    SHIPPING = "shipping"
-    WARRANTY = "warranty"
-    COUPON = "coupon"
-    PRODUCT = "product"
-    PAYMENT = "payment"
-    ACCOUNT = "account"
-    AFTERSALE = "aftersale"

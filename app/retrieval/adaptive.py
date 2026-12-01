@@ -59,11 +59,7 @@ def _is_multi_topic(text: str) -> bool:
         )
     ):
         return True
-    aspects = {
-        name
-        for name, cues in _MULTI_ASPECTS.items()
-        if any(cue in text for cue in cues)
-    }
+    aspects = {name for name, cues in _MULTI_ASPECTS.items() if any(cue in text for cue in cues)}
     substantive = aspects - {"planning"}
     if {"writing", "materials"} <= aspects:
         return True
@@ -76,17 +72,6 @@ def _is_multi_topic(text: str) -> bool:
 
 def rule_based_complexity(query: str, intent: IntentResult) -> ComplexityResult:
     text = query.strip()
-    # Backward compatibility for stored requests from the source project. The
-    # publicity classifier no longer emits these labels.
-    if intent.label in {IntentLabel.ORDER_INQUIRY, IntentLabel.LOGISTICS} or re.search(
-        r"\bORD[-_]?\d+\b", text, re.I
-    ):
-        return ComplexityResult(
-            complexity=QueryComplexity.TOOL_REQUIRED,
-            strategy=RetrievalStrategy.AGENT,
-            confidence=0.8,
-            rationale="legacy_structured_request",
-        )
     if intent.label == IntentLabel.OUT_OF_SCOPE:
         return ComplexityResult(
             complexity=QueryComplexity.OUT_OF_SCOPE,
