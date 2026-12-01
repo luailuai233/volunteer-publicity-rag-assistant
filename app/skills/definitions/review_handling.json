@@ -1,0 +1,7 @@
+{
+  "name": "review_handling",
+  "description": "查询或在确认后更新结构化演示审核任务",
+  "triggers": ["提交审核", "审核任务", "审核意见", "追加备注"],
+  "steps": ["查询稿件及审核任务", "查看审核意见", "仅按用户明确请求提出写操作"],
+  "tools": ["get_draft_status", "list_review_tasks", "get_review_task_detail", "create_review_request", "add_review_comment"]
+}

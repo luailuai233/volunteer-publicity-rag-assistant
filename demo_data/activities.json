@@ -1,0 +1,18 @@
+{
+  "dataset_type": "synthetic_demo_only",
+  "activities": [
+    {
+      "activity_id": "ACT-DEMO-001",
+      "name": "秋日阅读分享活动",
+      "project_id": "PROJECT-DEMO-01",
+      "partner_name": "星桥小学（虚构）",
+      "date": "2026-10-18",
+      "status": "completed",
+      "summary": "志愿者组织绘本共读、分组阅读和作品分享。",
+      "participant_count": 28,
+      "participant_count_definition": "签到记录中的参与人数，模拟值",
+      "fact_owner_role": "活动负责人（演示）",
+      "visibility": "demo_public"
+    }
+  ]
+}

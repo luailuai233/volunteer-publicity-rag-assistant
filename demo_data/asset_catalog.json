@@ -1,0 +1,26 @@
+{
+  "dataset_type": "synthetic_demo_only",
+  "notice": "只有虚构元数据，没有真实图片或授权凭证。",
+  "assets": [
+    {
+      "asset_id": "ASSET-DEMO-001",
+      "activity_id": "ACT-DEMO-001",
+      "asset_type": "group_activity_photo",
+      "description": "阅读活动远景示意素材（没有实际图片）",
+      "identifiable_people": false,
+      "authorization_status": "demo_verified",
+      "allowed_uses": ["公众号活动回顾（演示）"],
+      "sensitive_content": false
+    },
+    {
+      "asset_id": "ASSET-DEMO-002",
+      "activity_id": "ACT-DEMO-001",
+      "asset_type": "interview_quote",
+      "description": "虚构志愿者感受摘录的素材记录",
+      "identifiable_people": false,
+      "authorization_status": "demo_verified",
+      "allowed_uses": ["内部演示"],
+      "sensitive_content": false
+    }
+  ]
+}

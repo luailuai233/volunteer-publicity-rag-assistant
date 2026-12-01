@@ -1,0 +1,12 @@
+{
+  "dataset_type": "synthetic_demo_only",
+  "comments": [
+    {
+      "comment_id": "COMMENT-DEMO-001",
+      "review_id": "REVIEW-DEMO-001",
+      "author_role": "宣传编辑（演示）",
+      "text": "已补充人数口径来源，等待负责人复核。",
+      "created_at": "2026-10-20T16:00:00+08:00"
+    }
+  ]
+}

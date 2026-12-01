@@ -1,0 +1,7 @@
+{
+  "name": "draft_tracking",
+  "description": "查询结构化演示稿件状态与发布记录",
+  "triggers": ["稿件状态", "推文进度", "审核到哪", "发布了吗"],
+  "steps": ["定位目标稿件", "查询稿件当前状态", "必要时查询发布记录"],
+  "tools": ["list_drafts", "get_draft_status", "get_publication_record"]
+}

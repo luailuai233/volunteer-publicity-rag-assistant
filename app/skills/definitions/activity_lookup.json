@@ -1,0 +1,7 @@
+{
+  "name": "activity_lookup",
+  "description": "查询结构化演示活动记录；通用活动策划知识不使用本 Skill",
+  "triggers": ["查活动", "活动详情", "办过什么活动", "活动安排"],
+  "steps": ["根据名称或主题查找活动", "查询活动详情", "必要时查看活动素材"],
+  "tools": ["search_activities", "get_activity_detail", "list_activity_assets"]
+}

@@ -1,0 +1,25 @@
+{
+  "dataset_type": "synthetic_demo_only",
+  "review_tasks": [
+    {
+      "review_id": "REVIEW-DEMO-001",
+      "draft_id": "DRAFT-DEMO-001",
+      "status": "pending",
+      "review_type": "pre_publish_review",
+      "assigned_role": "宣传负责人（演示角色）",
+      "review_notes": ["确认人数统计口径", "核实合作方名称", "检查图片授权状态"],
+      "decision": null,
+      "decided_at": null
+    },
+    {
+      "review_id": "REVIEW-DEMO-002",
+      "draft_id": "DRAFT-DEMO-002",
+      "status": "approved",
+      "review_type": "pre_publish_review",
+      "assigned_role": "宣传负责人（演示角色）",
+      "review_notes": [],
+      "decision": "approved",
+      "decided_at": "2026-10-12T15:40:00+08:00"
+    }
+  ]
+}

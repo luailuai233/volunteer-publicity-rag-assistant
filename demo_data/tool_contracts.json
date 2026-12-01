@@ -1,0 +1,9 @@
+{
+  "dataset_type": "synthetic_demo_only",
+  "source_selection": "The provided 10-tool toolkit is the sole runtime fixture set.",
+  "tools": [
+    "search_activities", "get_activity_detail", "list_drafts", "get_draft_status",
+    "list_review_tasks", "get_review_task_detail", "list_activity_assets",
+    "get_publication_record", "create_review_request", "add_review_comment"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "dataset_type": "synthetic_demo_only",
+  "records": [
+    {
+      "publication_id": "PUB-DEMO-001",
+      "draft_id": "DRAFT-DEMO-002",
+      "channel": "团体公众号（模拟）",
+      "status": "published",
+      "published_at": "2026-10-12T16:20:00+08:00",
+      "url": "https://example.invalid/demo-post-002",
+      "metrics": {"views": 126, "likes": 14, "comments": 2, "as_of": "2026-10-19", "note": "全部为虚构演示指标"}
+    }
+  ]
+}

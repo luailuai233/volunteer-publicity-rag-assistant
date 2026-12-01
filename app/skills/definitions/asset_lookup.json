@@ -1,0 +1,7 @@
+{
+  "name": "asset_lookup",
+  "description": "查询结构化演示素材元数据",
+  "triggers": ["活动素材", "可用配图", "素材授权", "找照片"],
+  "steps": ["定位相关活动", "查询活动素材目录", "说明使用范围与待确认事项"],
+  "tools": ["search_activities", "get_activity_detail", "list_activity_assets"]
+}

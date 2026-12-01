@@ -1,0 +1,29 @@
+{
+  "dataset_type": "synthetic_demo_only",
+  "drafts": [
+    {
+      "draft_id": "DRAFT-DEMO-001",
+      "activity_id": "ACT-DEMO-001",
+      "title": "支教团开展秋日阅读分享活动",
+      "content_type": "activity_recap",
+      "status": "pending_review",
+      "version": 3,
+      "editor_role": "宣传编辑（演示）",
+      "pending_checks": ["参与人数口径", "合作方名称表述", "图片授权状态"],
+      "publish_channel": "团体公众号（模拟）",
+      "published_at": null
+    },
+    {
+      "draft_id": "DRAFT-DEMO-002",
+      "activity_id": "ACT-DEMO-001",
+      "title": "秋日阅读活动预告",
+      "content_type": "event_notice",
+      "status": "published",
+      "version": 2,
+      "editor_role": "宣传编辑（演示）",
+      "pending_checks": [],
+      "publish_channel": "团体公众号（模拟）",
+      "published_at": "2026-10-12T16:20:00+08:00"
+    }
+  ]
+}
