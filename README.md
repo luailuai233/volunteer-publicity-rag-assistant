@@ -1,7 +1,5 @@
 # Adaptive RAG · 支教团宣传与活动运营助手
 
-本项目基于 [JEen-wang/Adaptive-rag](https://github.com/JEen-wang/Adaptive-rag) 开源仓库进行场景改造，保留 FastAPI、LangGraph 五路路由、混合检索、Planner/Executor、Tool Registry、Skill、人工确认、幂等、观测和评测框架。
-
 系统总图与分模块流程见 [支教团宣传助手架构图](docs/17-architecture-flow.md)。
 
 > 这是本地演示原型。知识库是通用模板，业务 JSON、学校、活动、稿件、审核角色和平台指标全部为虚构数据。项目没有接入真实支教团审批系统、学校系统、公众号、学生数据或授权凭证，也不宣称真实部署或业务效果。
